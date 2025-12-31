@@ -14,6 +14,7 @@ public class Main {
         System.out.println("----------------------");
         uni2.displayInfo();
 
+
         System.out.println("\nCourse comparison:");
         if (course1.getCredits() > course2.getCredits()) {
             System.out.println(course1.getCourseName() + " has more credits");

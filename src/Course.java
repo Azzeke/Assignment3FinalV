@@ -5,6 +5,7 @@ public class Course {
     public Course(String courseName, int credits) {
         this.courseName = courseName;
         this.credits = credits;
+
     }
 
     public String getCourseName() {
@@ -23,7 +24,7 @@ public class Course {
         this.credits = credits;
     }
 
-    @Override
+
     public String toString() {
         return "Course: " + courseName + ", Credits: " + credits;
     }

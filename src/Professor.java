@@ -23,7 +23,7 @@ public class Professor {
         this.department = department;
     }
 
-    @Override
+
     public String toString() {
         return "Professor: " + fullName + ", Department: " + department;
     }
