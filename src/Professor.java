@@ -1,18 +1,11 @@
-public class Professor {
-    private String fullName;
+import java.util.Objects;
+
+public class Professor extends Person {
     private String department;
 
-    public Professor(String fullName, String department) {
-        this.fullName = fullName;
-        this.department = department;
-    }
-
-    public String getFullName() {
-        return fullName;
-    }
-
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
+    public Professor(String id, String fullName, String department) {
+        super(id, fullName);
+        setDepartment(department);
     }
 
     public String getDepartment() {
@@ -20,11 +13,29 @@ public class Professor {
     }
 
     public void setDepartment(String department) {
+        if (department == null || department.isBlank())
+            throw new IllegalArgumentException("department cannot be empty");
         this.department = department;
     }
 
+    @Override
+    public String getRole() {
+        return "Professor";
+    }
 
+    @Override
     public String toString() {
-        return "Professor: " + fullName + ", Department: " + department;
+        return "Professor{id='" + getId() + "', fullName='" + getFullName() +
+                "', department='" + department + "'}";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId());
     }
 }
