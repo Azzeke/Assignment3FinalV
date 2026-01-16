@@ -1,7 +1,27 @@
+import java.sql.*;
 import java.util.List;
+
 
 public class Main {
     public static void main(String[] args) {
+        try {
+            Connection connection = DriverManager.getConnection("jdbc:postgresql://localhost:5432/OOP_university",
+                    "postgres", "9333");
+
+            Statement statement = connection.createStatement();
+            String SQL_SELECT_TASKS = "select * from course order by credits desc";
+            ResultSet result = statement.executeQuery(SQL_SELECT_TASKS);
+
+            while (result.next()){
+                System.out.println(result.getString("course_code") + " " + result.getString("course_name") + result.getInt("credits"));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally {
+
+        }
+        ;
+
         University uni = new University("Astana IT University");
 
         Course course1 = new Course("OOP-101", "Object Oriented Programming", 5);
@@ -56,3 +76,5 @@ public class Main {
         }
     }
 }
+
+
